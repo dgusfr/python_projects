@@ -51,7 +51,17 @@ def main():
             print("list in-progress - Listar todas as tarefas em andamento")
             print("exit - Sair do aplicativo")
         elif command == "add":
-            # Lógica para adicionar uma nova tarefa
+            id = int(input("Digite o ID da tarefa: "))
+            title = input("Digite o título da tarefa: ")
+            description = input("Digite a descrição da tarefa: ")
+            create(
+                {
+                    "id": id,
+                    "title": title,
+                    "description": description,
+                    "status": "pending",
+                }
+            )
             pass
         elif command == "update":
             # Lógica para atualizar uma tarefa existente
@@ -84,10 +94,13 @@ def main():
 
 
 def create(new_item):
-    with open("db.json", "r+") as file:
-        data = json.load(file)
-        data.append(new_item)
-        file.seek(0)
+    try:
+        with open("db.json", "r+") as file:
+            data = json.load(file)
+    except FileNotFoundError:
+        data = []
+    data.append(new_item)
+    with open("db.json", "w") as file:
         json.dump(data, file, indent=4)
 
 

@@ -83,12 +83,12 @@ def main():
             )
 
 
-def criar(novo_item):
-    with open("dados.json", "r+") as file:
-        dados = json.load(file)
-        dados.append(novo_item)
+def create(new_item):
+    with open("db.json", "r+") as file:
+        data = json.load(file)
+        data.append(new_item)
         file.seek(0)
-        json.dump(dados, file, indent=4)
+        json.dump(data, file, indent=4)
 
 
 if __name__ == "__main__":
